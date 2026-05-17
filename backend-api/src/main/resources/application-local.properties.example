@@ -6,3 +6,6 @@
 spring.datasource.url=jdbc:postgresql://YOUR_DB_HOST:5432/ecommerce_db
 spring.datasource.username=YOUR_DB_USER
 spring.datasource.password=YOUR_DB_PASSWORD
+
+# เปิด SQL log ช่วย debug (ลบออกเมื่อไม่ต้องการ)
+# spring.jpa.show-sql=true
