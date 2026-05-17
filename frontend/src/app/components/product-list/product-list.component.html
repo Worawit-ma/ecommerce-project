@@ -1,0 +1,53 @@
+<div class="row mb-4">
+  <div class="col-md-6">
+    <input type="text" class="form-control" placeholder="Search products..."
+           [(ngModel)]="searchTerm" (keyup.enter)="onSearch()">
+  </div>
+  <div class="col-md-6">
+    <button class="btn btn-primary" (click)="onSearch()">Search</button>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <select class="form-select" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+      <option value="">All Categories</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 mb-4" *ngFor="let product of products">
+    <div class="card h-100">
+      <img [src]="product.imageUrl" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text text-truncate">{{ product.description }}</p>
+        <div class="mb-2">
+          <span class="badge bg-warning text-dark">{{ product.rating }}⭐</span>
+          <small class="text-muted">({{ product.reviewCount }} reviews)</small>
+        </div>
+        <h6 class="card-price">${{ product.price.toFixed(2) }}</h6>
+        <div class="mb-2">
+          <input type="number" class="form-control" min="1"
+                 [(ngModel)]="selectedQuantities[product.id]"
+                 (focus)="getQuantities(product.id)"
+                 placeholder="Qty">
+        </div>
+        <button class="btn btn-primary w-100 me-2" (click)="addToCart(product)">Add to Cart</button>
+        <a [routerLink]="['/product', product.id]" class="btn btn-secondary w-100">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && products.length === 0" class="alert alert-info">
+  No products found. Try a different search or category.
+</div>

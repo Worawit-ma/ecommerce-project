@@ -1,0 +1,52 @@
+<h2>Shopping Cart</h2>
+
+<div *ngIf="cart && cart.items && cart.items.length > 0">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cart.items">
+        <td>{{ item.product.name }}</td>
+        <td>${{ item.price.toFixed(2) }}</td>
+        <td>
+          <input type="number" class="form-control" style="width: 80px;"
+                 [(ngModel)]="item.quantity" min="1"
+                 (change)="updateQuantity(item.product.id, item.quantity)">
+        </td>
+        <td>${{ (item.price * item.quantity).toFixed(2) }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="removeItem(item.product.id)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row">
+    <div class="col-md-8"></div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Order Summary</h5>
+          <p>Subtotal: <strong>${{ total.toFixed(2) }}</strong></p>
+          <p>Shipping: <strong>$10.00</strong></p>
+          <p>Tax: <strong>${{ (total * 0.1).toFixed(2) }}</strong></p>
+          <hr>
+          <h6>Total: <strong>${{ (total + 10 + (total * 0.1)).toFixed(2) }}</strong></h6>
+          <button class="btn btn-primary w-100 mb-2" routerLink="/checkout">Proceed to Checkout</button>
+          <button class="btn btn-secondary w-100" (click)="clearCart()">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!cart || !cart.items || cart.items.length === 0" class="alert alert-info">
+  Your cart is empty. <a routerLink="/products">Continue Shopping</a>
+</div>

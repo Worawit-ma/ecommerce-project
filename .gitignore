@@ -1,0 +1,79 @@
+# ════════════════════════════════════════════
+# 🔐 SECRETS — ห้าม commit เด็ดขาด
+# ════════════════════════════════════════════
+.env
+.env.*
+!.env.example
+*.local
+*.REAL_CREDS
+
+# Application config ที่มี secret
+application-local.properties
+application-prod.properties
+application-secret.properties
+
+# SSL/Keys
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+
+# ════════════════════════════════════════════
+# Backend (Java/Maven)
+# ════════════════════════════════════════════
+backend-api/target/
+backend-api/.mvn/wrapper/maven-wrapper.jar
+backend-api/.classpath
+backend-api/.project
+backend-api/.settings/
+backend-api/bin/
+backend-api/*.jar
+backend-api/*.war
+backend-api/pom.xml.tag
+backend-api/pom.xml.releaseBackup
+backend-api/pom.xml.versionsBackup
+backend-api/pom.xml.next
+backend-api/release.properties
+
+backend-consumer/target/
+backend-consumer/.mvn/wrapper/maven-wrapper.jar
+
+# ════════════════════════════════════════════
+# Frontend (Node/Angular)
+# ════════════════════════════════════════════
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# ════════════════════════════════════════════
+# IDE
+# ════════════════════════════════════════════
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+*.iws
+*.ipr
+
+# ════════════════════════════════════════════
+# OS
+# ════════════════════════════════════════════
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ════════════════════════════════════════════
+# Docker
+# ════════════════════════════════════════════
+docker-compose.override.yml
+docker-compose-complete.yml
+
+# Logs
+logs/
+*.log

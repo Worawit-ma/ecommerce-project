@@ -1,0 +1,77 @@
+<h2>My Orders</h2>
+
+<div *ngIf="loading" class="text-center">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<div *ngIf="!loading && orders.length > 0">
+  <div class="accordion" id="ordersAccordion">
+    <div class="accordion-item" *ngFor="let order of orders; let i = index">
+      <h2 class="accordion-header">
+        <button class="accordion-button" type="button" [attr.data-bs-target]="'#order' + i" data-bs-toggle="collapse">
+          <strong>Order {{ order.orderNumber }}</strong>
+          <span [ngClass]="getStatusBadgeClass(order.status)" class="ms-3">{{ order.status }}</span>
+          <span class="ms-auto">${{ order.totalAmount.toFixed(2) }}</span>
+        </button>
+      </h2>
+      <div [id]="'order' + i" class="accordion-collapse collapse" [attr.data-bs-parent]="'#ordersAccordion'">
+        <div class="accordion-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <h5>Shipping Information</h5>
+              <p>
+                {{ order.shippingAddress }}<br>
+                {{ order.shippingCity }}, {{ order.shippingState }} {{ order.shippingZipCode }}<br>
+                {{ order.shippingCountry }}
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h5>Order Details</h5>
+              <p>
+                <strong>Order Date:</strong> {{ order.createdAt | date: 'medium' }}<br>
+                <strong>Subtotal:</strong> ${{ (order.totalAmount - order.taxAmount - order.shippingCost).toFixed(2) }}<br>
+                <strong>Tax:</strong> ${{ order.taxAmount.toFixed(2) }}<br>
+                <strong>Shipping:</strong> ${{ order.shippingCost.toFixed(2) }}<br>
+                <strong>Total:</strong> ${{ order.totalAmount.toFixed(2) }}
+              </p>
+            </div>
+          </div>
+
+          <h5>Items</h5>
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of order.orderItems">
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.price.toFixed(2) }}</td>
+                <td>${{ item.subtotal.toFixed(2) }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div *ngIf="order.notes" class="mb-3">
+            <strong>Notes:</strong> {{ order.notes }}
+          </div>
+
+          <div *ngIf="order.status === 'PENDING'">
+            <button class="btn btn-danger" (click)="cancelOrder(order.id)">Cancel Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && orders.length === 0" class="alert alert-info">
+  You have no orders yet. <a routerLink="/products">Start Shopping</a>
+</div>

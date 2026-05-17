@@ -1,0 +1,8 @@
+# Copy this file to: application-local.properties
+# Then run with: ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+#
+# This file should NOT be committed to git (already in .gitignore)
+
+spring.datasource.url=jdbc:postgresql://YOUR_DB_HOST:5432/ecommerce_db
+spring.datasource.username=YOUR_DB_USER
+spring.datasource.password=YOUR_DB_PASSWORD
